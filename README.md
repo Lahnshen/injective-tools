@@ -144,7 +144,8 @@ again) before anything else. It runs as a user of its own that can write only to
 
 Once the app is on a server, every push to `main` goes live by itself (`.github/workflows/deploy.yml`): GitHub checks the types,
 runs the tests, builds, and hands the result to the server. When something fails, the version before stays up, and the run on
-the repo's Actions page says why. A push that changes only documentation (`*.md`, `assets`) isn't deployed.
+the repo's Actions page says why. A push that changes only documentation (`*.md`, `assets`) isn't deployed, and neither is one
+with `[skip ci]` in its commit message.
 
 Set it up once, after `deploy.sh` has put the first version there:
 
@@ -258,3 +259,16 @@ is asked again.
 
 Injective Tools runs on Injective mainnet (`injective-1`, EVM chain 1776): every transaction moves real funds. The one
 exception is Multisend, which has a button to try it on testnet (`injective-888`) first.
+
+## Licence
+
+[MIT](LICENSE): use the code as you like, at your own risk, and keep the licence's text with it. When you run a copy of the app,
+put your own name into its terms and privacy policy first ([above](#terms-of-use-and-privacy-policy)).
+
+The licence doesn't cover what belongs to others:
+
+- the icons in `apps/web/src/lib/icons`: [Remix Icon](https://remixicon.com), under the
+  [Remix Icon License](https://github.com/Remix-Design/RemixIcon/blob/master/License)
+- the fonts in `apps/web/static/fonts`: under the Open Font License, whose text is next to them
+- the ui-sdk guide in `apps/web/.agents`: Vercel's, under the [Apache License 2.0](apps/web/.agents/LICENSE)
+- the names and logos of Injective and of every chain, token and protocol: trademarks of their owners

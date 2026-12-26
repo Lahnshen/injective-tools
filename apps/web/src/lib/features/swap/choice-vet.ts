@@ -1,8 +1,7 @@
 // Every Choice /route answer is checked here before anything is signed, the way Choice's own app checks it
-// (choice_v2_frontend src/routing/aggregator.ts, calldata.ts, wasm.ts; docs/research/choice.md §4.4). The API describes
-// a route; the transaction is what executes, so every field that decides what is spent and where the output goes is
-// held to the request and to addresses this app knows, never to the API's word. Pure functions (viem only), so a
-// script can run them against real and tampered answers.
+// (docs/research/choice.md §4.4). The API describes a route; the transaction is what executes, so every field that
+// decides what is spent and where the output goes is held to the request and to addresses this app knows, never to the
+// API's word. Pure functions (viem only), so a script can run them against real and tampered answers.
 import { decodeAbiParameters, decodeFunctionData, parseAbiParameters, type Hex } from 'viem'
 
 // --- What this app signs for (mainnet) ---
@@ -18,7 +17,7 @@ const WINJ: Hex = '0x0000000088827d2d103ee2d9A6b781773AE03FfB'
 /** Choice's treasury, the only recipient an aggregator route fee may have; the contract caps the fee at 1%. */
 const TREASURY: Hex = '0xE176FeE809C388113eb022EB11bb830f6260AA1d'
 const MAX_FEE_BPS = 100
-/** Launch-curve adapters Choice's app trusts (config/adapters.ts): an adapter runs its own code mid-route. */
+/** Launch-curve adapters Choice's app trusts: an adapter runs its own code mid-route. */
 const TRUSTED_ADAPTERS: readonly Hex[] = ['0xc4907c25789bc92d3D047446086279C7EB41217b', '0xA47DB6B1e393092306D791e657Fa44b3c8410aeD', '0x6f8a9badA85A27BfbED15da2be15f9d31Fa46Af9']
 const DEADLINE_HORIZON_S = 86_400n
 const ADAPTER_STEP = 5
