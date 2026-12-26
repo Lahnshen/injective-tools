@@ -1,5 +1,3 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # Injective Tools
 
 One web app for everything on Injective mainnet. Connect a wallet once and use:
