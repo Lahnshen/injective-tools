@@ -1,0 +1,31 @@
+# Docker build context. Only the two apps go in, then the rules below cut out dependencies, build output and anything
+# local or secret. The dev private key lives in apps/web/.env.development.local and must never reach an image.
+*
+!apps/api
+!apps/web
+# Dotfiles in the apps (agent and editor folders, scratch scripts, env files) stay out; vite needs only .npmrc.
+apps/*/.*
+!apps/web/.npmrc
+
+# Installed and built inside the image.
+node_modules
+**/node_modules
+.svelte-kit
+**/.svelte-kit
+build
+**/build
+
+# Secrets, local data and tooling.
+.git
+**/.git
+.env
+**/.env
+.env.*
+**/.env.*
+!**/.env.example
+.secrets
+**/.secrets
+.research
+**/.research
+.data
+**/.data

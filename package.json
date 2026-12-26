@@ -1,0 +1,13 @@
+{
+	"name": "injective-tools",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun scripts/dev.ts",
+		"build": "cd apps/web && bun run build",
+		"check": "cd apps/web && bun run check && cd ../api && bun run typecheck",
+		"test": "cd apps/web && bun run test",
+		"start": "NODE_ENV=production bun apps/api/src/index.ts",
+		"install:all": "cd apps/web && bun install && cd ../api && bun install"
+	}
+}

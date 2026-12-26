@@ -1,0 +1,49 @@
+# Injective Tools on a server, installed by install.sh: one Bun process on 127.0.0.1:8790, for a reverse proxy or a
+# Cloudflare Tunnel on the same machine.
+[Unit]
+Description=Injective Tools
+Wants=network-online.target
+After=network-online.target
+# Keep restarting, however often it stops.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/opt/injective-tools/current/bun --smol /opt/injective-tools/current/server.js
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=8790 TRUST_PROXY=1
+Environment=STATIC_DIR=/opt/injective-tools/current/web DATA_DIR=/var/lib/injective-tools
+Restart=always
+RestartSec=3
+
+# When the server runs out of memory this process goes first, not the others on it. --smol above keeps its heap small.
+# No swap: at its limit it restarts at once instead of slowing down.
+MemoryMax=500M
+MemorySwapMax=0
+OOMScoreAdjust=1000
+
+# A user of its own that can write to its data directory and nowhere else (DynamicUser makes the rest read-only).
+DynamicUser=yes
+StateDirectory=injective-tools
+UMask=0077
+CapabilityBoundingSet=
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# It can't see the other services either: their home folders, command lines, unit files (which may hold tokens) and Unix
+# sockets. No MemoryDenyWriteExecute here: Bun compiles JavaScript at run time.
+ProtectHome=yes
+ProtectProc=invisible
+InaccessiblePaths=/etc/systemd/system
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

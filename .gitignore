@@ -1,0 +1,13 @@
+node_modules/
+.research/
+/docs/
+.secrets/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.svelte-kit/
+*.sqlite
+.DS_Store
+.data/

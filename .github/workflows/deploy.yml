@@ -1,0 +1,75 @@
+# Every push to main goes live: GitHub checks and builds it, then hands the result to the server, which goes back to the
+# version before when the new one doesn't answer. How it's set up: README, "From GitHub".
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    # Nothing in these gets into the app.
+    paths-ignore: ['**.md', 'assets/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time. When several pushes wait, only the last one goes.
+concurrency: deploy
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install Bun, the version the server runs
+        run: |
+          eval "$(grep -E '^bun_(version|sha256)=' deploy/install.sh)"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o bun.zip "https://github.com/oven-sh/bun/releases/download/bun-v$bun_version/bun-linux-x64.zip"
+          echo "$bun_sha256  bun.zip" | sha256sum -c --quiet
+          unzip -q bun.zip
+          echo "$RUNNER_TEMP/bun-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Install the dependencies
+        run: |
+          (cd apps/web && bun install --frozen-lockfile)
+          (cd apps/api && bun install --frozen-lockfile)
+
+      - name: Check the types
+        run: |
+          (cd apps/web && bun run check)
+          (cd apps/api && bun run typecheck)
+
+      - name: Run the tests
+        run: |
+          (cd apps/web && bun run test)
+          (cd apps/api && bun test)
+
+      - name: Build
+        run: sh deploy/build.sh "$RUNNER_TEMP/release"
+
+      - name: Put it on the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$HOST" ]; then echo "::error::The secrets for the server aren't set. See “From GitHub” in the README."; exit 1; fi
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
+          tar -czf - -C "$RUNNER_TEMP/release" . |
+            ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ConnectTimeout=20 \
+              "root@$HOST" "$(git rev-parse --short HEAD)"

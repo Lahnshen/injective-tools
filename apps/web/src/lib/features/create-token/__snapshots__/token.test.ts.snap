@@ -1,0 +1,150 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`plans keeping control: create, metadata, mint 1`] = `
+[
+  {
+    "params": {
+      "allowAdminBurn": false,
+      "decimals": 6,
+      "name": "Shroom",
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+      "subdenom": "shroom",
+      "symbol": "SHROOM",
+    },
+    "type": "create",
+  },
+  {
+    "params": {
+      "metadata": {
+        "base": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+        "decimals": 6,
+        "denomUnits": [
+          {
+            "aliases": [],
+            "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+            "exponent": 0,
+          },
+          {
+            "aliases": [],
+            "denom": "SHROOM",
+            "exponent": 6,
+          },
+        ],
+        "description": "Mushrooms.",
+        "display": "SHROOM",
+        "name": "Shroom",
+        "symbol": "SHROOM",
+        "uri": "https://example.com/shroom.png",
+        "uriHash": "",
+      },
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "metadata",
+  },
+  {
+    "params": {
+      "amount": {
+        "amount": "1000000000000000",
+        "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+      },
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "mint",
+  },
+]
+`;
+
+exports[`plans nobody controls it: the admin goes to the zero address last 1`] = `
+[
+  {
+    "params": {
+      "allowAdminBurn": false,
+      "decimals": 6,
+      "name": "Shroom",
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+      "subdenom": "shroom",
+      "symbol": "SHROOM",
+    },
+    "type": "create",
+  },
+  {
+    "params": {
+      "metadata": {
+        "base": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+        "decimals": 6,
+        "denomUnits": [
+          {
+            "aliases": [],
+            "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+            "exponent": 0,
+          },
+          {
+            "aliases": [],
+            "denom": "SHROOM",
+            "exponent": 6,
+          },
+        ],
+        "description": "Mushrooms.",
+        "display": "SHROOM",
+        "name": "Shroom",
+        "symbol": "SHROOM",
+        "uri": "https://example.com/shroom.png",
+        "uriHash": "",
+      },
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "metadata",
+  },
+  {
+    "params": {
+      "amount": {
+        "amount": "1000000000000000",
+        "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+      },
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "mint",
+  },
+  {
+    "params": {
+      "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+      "newAdmin": "inj1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqe2hm49",
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "admin",
+  },
+]
+`;
+
+exports[`plans managing a token 1`] = `
+[
+  {
+    "params": {
+      "metadata": {
+        "base": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+        "decimals": 6,
+        "denomUnits": [
+          {
+            "aliases": [],
+            "denom": "factory/inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66/shroom",
+            "exponent": 0,
+          },
+          {
+            "aliases": [],
+            "denom": "SHROOM",
+            "exponent": 6,
+          },
+        ],
+        "description": "Mushrooms.",
+        "display": "SHROOM",
+        "name": "Shroom",
+        "symbol": "SHROOM",
+        "uri": "https://example.com/shroom.png",
+        "uriHash": "",
+      },
+      "sender": "inj1l7r8u86xcq3alsgzv7hhv46yaauen78j07qz66",
+    },
+    "type": "metadata",
+  },
+]
+`;
